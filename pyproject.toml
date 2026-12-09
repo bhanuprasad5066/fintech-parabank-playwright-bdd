@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fintech-parabank-playwright-bdd"
+version = "0.1.0"
+description = "Banking UI and API quality automation framework for ParaBank"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7,<3.0",
+  "pydantic-settings>=2.2,<3.0",
+  "PyYAML>=6.0.1,<7.0",
+]
+
+[tool.setuptools]
+packages = ["config", "core"]
+
+[tool.pytest.ini_options]
+minversion = "8.2"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra --strict-markers --strict-config --cov=config --cov=core --cov-report=term-missing --cov-report=html:reports/coverage"
+markers = [
+  "smoke: critical-path smoke tests",
+  "regression: broader regression tests",
+  "api: API integration tests",
+  "ui: browser-based UI tests",
+  "non_functional: accessibility, performance, and resilience tests",
+]
+log_cli = false
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["."]
+exclude = [".git", ".venv", "build", "dist", "reports", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+warn_unused_ignores = true
+show_error_codes = true
+pretty = true
+exclude = ['\.venv', 'build', 'dist', 'reports']
+
+[[tool.mypy.overrides]]
+module = ["yaml"]
+ignore_missing_imports = true
+
+[tool.bandit]
+exclude_dirs = [".venv", "tests"]
+skips = ["B101"]
+
+[tool.coverage.run]
+branch = true
+source = ["config", "core"]
+omit = ["*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 0

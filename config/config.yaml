@@ -1,0 +1,10 @@
+# Non-secret defaults for local execution. Environment variables take precedence.
+environment: local
+base_url: "https://parabank.parasoft.com/parabank"
+api_base_url: "https://parabank.parasoft.com/parabank/services/bank"
+browser: chromium
+headless: true
+timeout_ms: 10000
+navigation_timeout_ms: 30000
+log_level: INFO
+log_dir: logs
