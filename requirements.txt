@@ -12,7 +12,7 @@ axe-playwright-python>=0.1.4
 pytest-xdist>=3.6,<4.0
 pytest-cov>=5.0,<7.0
 allure-pytest>=2.13,<3.0
-
+Faker>=30.0,<40
 # Quality and developer tooling
 ruff>=0.5,<1.0
 mypy>=1.10,<2.0

@@ -28,6 +28,7 @@ markers = [
   "regression: broader regression tests",
   "api: API integration tests",
   "ui: browser-based UI tests",
+  "integration: tests that interact with external applications or services",
   "non_functional: accessibility, performance, and resilience tests",
 ]
 log_cli = false

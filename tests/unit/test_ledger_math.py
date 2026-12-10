@@ -1,6 +1,6 @@
 """Property-based tests for banking balance and loan invariants."""
 
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 from hypothesis import given, settings
@@ -78,7 +78,8 @@ def test_dti_ratio_matches_debt_over_income(income_cents: int, debt_cents: int) 
     """DTI equals monthly debt divided by monthly gross income."""
     income = Decimal(income_cents) / Decimal("100")
     debt = Decimal(debt_cents) / Decimal("100")
-    expected = (debt / income * Decimal("100")).quantize(Decimal("0.01"))
+
+    expected = (debt / income * Decimal("100")).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
     assert calculate_debt_to_income_ratio(debt, income) == expected
 

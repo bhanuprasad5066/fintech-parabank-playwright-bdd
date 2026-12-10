@@ -26,6 +26,7 @@ repos:
           - playwright>=1.50,<2.0
           - pytest>=9.0.3,<10
           - hypothesis>=6.100,<7
+          - Faker>=30.0,<40
         args: [--config-file=pyproject.toml]
 
   - repo: https://github.com/PyCQA/bandit
