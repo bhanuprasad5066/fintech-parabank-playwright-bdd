@@ -1,0 +1,1 @@
+"""Validated banking domain models."""
