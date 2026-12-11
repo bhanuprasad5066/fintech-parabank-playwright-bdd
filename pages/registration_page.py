@@ -17,8 +17,8 @@ class RegistrationPage(BasePage):
         "phone": "customer.phoneNumber",
         "ssn": "customer.ssn",
         "username": "customer.username",
-        "password": "customer.password",
-        "confirm_password": "repeatedPassword",
+        "password": "customer.password",  # nosec B105
+        "confirm_password": "repeatedPassword",  # nosec B105
     }
 
     def assert_form_visible(self) -> None:

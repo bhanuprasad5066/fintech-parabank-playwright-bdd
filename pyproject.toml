@@ -19,6 +19,7 @@ packages = ["config", "core"]
 [tool.pytest.ini_options]
 minversion = "8.2"
 testpaths = ["tests"]
+pythonpath = ["."]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
