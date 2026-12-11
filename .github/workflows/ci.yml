@@ -1,0 +1,54 @@
+﻿name: FinTech Banking Automation CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-tests:
+    name: Quality Gates and Automated Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Playwright Chromium
+        run: |
+          python -m playwright install --with-deps chromium
+
+      - name: Ruff lint
+        run: ruff check .
+
+      - name: Ruff format check
+        run: ruff format --check .
+
+      - name: Mypy type check
+        run: mypy config core api services pages test_data tests
+
+      - name: Bandit security scan
+        run: bandit -r config core api services pages test_data
+
+      - name: Dependency vulnerability audit
+        run: pip-audit
+
+      - name: Run complete test suite
+        run: pytest -v
